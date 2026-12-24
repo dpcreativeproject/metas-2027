@@ -1,0 +1,117 @@
+{
+  "name": "Metas 2027",
+  "personName": "Diana del Mar",
+  "avatar": "img/avatar-avatar-1798072081770-eckiccm.jpg",
+  "monthPhotos": {},
+  "goalPhotos": {},
+  "saved": 1798072543273,
+  "metas": [
+    {
+      "id": "m1",
+      "name": "Viajar a Francia en Diciembre 2027",
+      "w": 40,
+      "acts": [
+        {
+          "id": "m1a0",
+          "name": "Hacer un plande ahorro de 10% ingresos",
+          "w": 50,
+          "goal": "Tener más energía",
+          "p": 0,
+          "real": "",
+          "monthly": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0
+          }
+        },
+        {
+          "id": "m1a1",
+          "name": "Buscar un Ingresos extraordinario solo para esta meta",
+          "w": 50,
+          "goal": "Comer de forma equilibrada",
+          "p": 0,
+          "real": "",
+          "monthly": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0
+          }
+        }
+      ],
+      "s": 1,
+      "e": 12
+    },
+    {
+      "id": "m3",
+      "name": "Crecer personalmente",
+      "w": 25,
+      "acts": [
+        {
+          "id": "m3a0",
+          "name": "Leer un libro al mes",
+          "w": 50,
+          "goal": "12 libros en el año",
+          "p": 0,
+          "real": "",
+          "monthly": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0
+          }
+        },
+        {
+          "id": "m3a1",
+          "name": "Completar un curso",
+          "w": 50,
+          "goal": "Aprender una habilidad nueva",
+          "p": 0,
+          "real": "",
+          "monthly": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0
+          }
+        }
+      ],
+      "s": 1,
+      "e": 12
+    }
+  ],
+  "valueTitle": "Cada día que avanzas, estás más cerca de tu mejor versión."
+}

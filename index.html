@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metas 2027 · Cuadro de valoración</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#26214a;--mut:#6b668f;--bg:#fff9fd;--line:#eee3f8;--pink:#ff4fa3;--orange:#ff9b3d;--yellow:#ffd93d;--green:#2fd6a0;--cyan:#27c8f0;--violet:#8b5cf6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);min-height:100vh;background:
+radial-gradient(circle at 5% 0,#ffe3f3 0,transparent 40%),radial-gradient(circle at 98% 8%,#d9f6ff 0,transparent 38%),radial-gradient(circle at 50% 100%,#fff3c4 0,transparent 45%),var(--bg)}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;margin:0}
+.wrap{max-width:1180px;margin:auto;padding:22px 16px 60px}
+.card{background:#fff;border-radius:26px;padding:20px;margin-bottom:20px;box-shadow:0 10px 30px #8b5cf61f}
+/* encabezado */
+.top{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.pname{font:800 clamp(2rem,6vw,3.4rem)/1 'Baloo 2';border:0;background:linear-gradient(90deg,var(--pink),var(--orange),var(--yellow),var(--green),var(--cyan),var(--violet),var(--pink));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite;width:100%;max-width:560px;padding:0}
+.pname:focus{outline:3px solid #8b5cf633;outline-offset:6px;border-radius:10px}
+@keyframes flow{to{background-position:300% 0}}
+.sub{color:var(--mut);font-weight:600;margin:4px 0 0}
+.kpis{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.kpi{background:linear-gradient(135deg,#fff,#fdf3ff);border:2px solid var(--line);border-radius:18px;padding:8px 16px;text-align:center;min-width:92px}
+.kpi b{display:block;font:800 1.5rem 'Baloo 2'}
+.kpi small{color:var(--mut);font-weight:700}
+.ring{--p:0;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--pink),var(--orange),var(--yellow),var(--green) calc(var(--p)*1%),#f1e9f7 0);transition:.6s}
+.ring b{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 1.4rem 'Baloo 2'}
+/* formulario */
+form h2{font-size:1.4rem;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.f{display:flex;flex-direction:column;gap:5px;grid-column:span 4}
+.f.s3{grid-column:span 3}.f.s6{grid-column:span 6}.f.s12{grid-column:span 12}
+label{font-weight:800;font-size:.85rem}
+.hint{font-weight:600;color:var(--mut);font-size:.74rem}
+input[type=text],input[type=number]{font:inherit;padding:10px 12px;border-radius:13px;border:2px solid var(--line);background:#fcfaff;color:var(--ink);width:100%}
+input:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+button{font:800 1rem 'Baloo 2';cursor:pointer;border:0;border-radius:15px;padding:11px 24px;color:#fff;background:linear-gradient(120deg,var(--pink),var(--orange));box-shadow:0 6px 16px #ff4fa344;transition:.2s}
+button:hover{transform:translateY(-2px)}
+.msg{font-weight:700;color:#d11f78;margin-left:12px}
+/* roadmap */
+.sec{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sec h2{font-size:1.45rem}
+.seg{display:flex;gap:4px;height:26px}
+.seg>div{position:relative;background:#f1e9f7;border-radius:9px;overflow:hidden;min-width:6px}
+.seg i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--c),var(--c2));transition:width .7s cubic-bezier(.2,.9,.3,1.1)}
+.seg span{position:relative;z-index:1;font:800 .72rem Nunito;padding:0 8px;line-height:26px;color:#26214a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.seg.big{height:42px}.seg.big span{line-height:42px;font-size:.85rem}
+.marks{display:flex;justify-content:space-between;font-size:.72rem;font-weight:800;color:var(--mut);margin:4px 2px 14px}
+.lane{display:grid;grid-template-columns:200px 1fr 54px;gap:12px;align-items:center;padding:9px 0;border-top:1px dashed var(--line)}
+.lane .ln{font-weight:800;line-height:1.15}
+.lane .ln small{display:block;color:var(--mut);font-weight:700}
+.lane b{font:800 1.2rem 'Baloo 2';text-align:right}
+/* tabla */
+.tw{border-radius:14px}
+table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:.88rem}
+th{background:linear-gradient(100deg,var(--violet),var(--pink));color:#fff;font:700 .85rem 'Baloo 2';text-align:left;padding:10px;position:sticky;top:0}
+th:first-child{border-radius:14px 0 0 0}th:last-child{border-radius:0 14px 0 0}
+td{padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}
+tr.m td{background:color-mix(in srgb,var(--c) 14%,white);font-weight:800;border-bottom:2px solid var(--c)}
+tr.m td:first-child{border-left:8px solid var(--c)}
+tr.a td:first-child{padding-left:28px}
+td input[type=number]{width:60px;padding:6px 6px}
+td input[type=text]{padding:6px 8px;width:100%;min-width:0}
+.sl{display:flex;align-items:center;gap:6px;min-width:0}
+input[type=range]{accent-color:var(--green);flex:1;height:22px;padding:0}
+.pill{display:inline-block;border-radius:99px;padding:3px 11px;font-weight:800;font-size:.72rem}
+.s0{background:#ffe3ee;color:#c4165f}.s1{background:#fff0c2;color:#8a5a00}.s2{background:#d3f8ea;color:#067a58}
+.w{background:#fff0c2;color:#8a5a00}.okc{background:#d3f8ea;color:#067a58}
+.x{background:#ffe7f2;color:var(--pink);box-shadow:none;padding:3px 10px;border-radius:10px}
+.empty{text-align:center;padding:30px;color:var(--mut);font-weight:700}
+.tools{display:flex;margin-bottom:12px;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.tools button{background:#fff;color:var(--violet);box-shadow:0 4px 12px #8b5cf622;padding:8px 16px;font-size:.9rem}
+/* hero */
+.hero{position:relative;border-radius:26px;overflow:hidden;margin-bottom:16px;box-shadow:0 10px 30px #ff4fa31f}
+.hero svg{display:block;width:100%;height:230px}
+.hq{position:absolute;left:18px;bottom:16px;right:18px;max-width:520px;background:#ffffffdd;border-radius:18px;padding:10px 16px}
+.hq small{font-weight:800;color:var(--pink);letter-spacing:.12em;font-size:.7rem}
+.hq p{font:700 1.15rem/1.25 'Baloo 2';margin:2px 0 0;transition:opacity .35s}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:20px}
+.tile{border-radius:22px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-weight:800;line-height:1.2}
+.tile em{font-style:normal;font-size:2.4rem;animation:bob 3s ease-in-out infinite}
+.tile small{display:block;font-weight:600;color:#4a4570}
+.tile:nth-child(1){background:linear-gradient(135deg,#ffd6ec,#ffe9c9)}.tile:nth-child(2){background:linear-gradient(135deg,#fff3b8,#d3f8ea)}.tile:nth-child(3){background:linear-gradient(135deg,#d6f1ff,#e5dcff)}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-6deg)}}
+/* gantt */
+.gr{display:grid;grid-template-columns:230px 1fr;gap:12px;align-items:center;padding:7px 0;border-top:1px dashed var(--line)}
+.gr:first-child{border-top:0}
+.gm{display:grid;grid-template-columns:repeat(12,1fr);text-align:center;font:800 .72rem Nunito;color:var(--mut)}
+.gn b{display:block;line-height:1.15;margin-bottom:4px;overflow-wrap:anywhere}
+.gs{display:flex;gap:5px;align-items:center;font-weight:800;color:var(--mut)}
+.gs select{font:inherit;font-size:.78rem;padding:3px 6px;border-radius:9px;border:2px solid var(--line);background:#fcfaff;color:var(--ink)}
+.gt{position:relative;height:34px;border-radius:10px;background:repeating-linear-gradient(90deg,#faf5ff 0 calc(100%/12 - 1px),#eee3f8 calc(100%/12 - 1px) calc(100%/12))}
+.gt u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--pink);border-radius:3px;z-index:2}
+.gb{position:absolute;top:4px;bottom:4px;border-radius:9px;background:color-mix(in srgb,var(--c) 22%,white);border:2px solid var(--c);overflow:hidden;min-width:8%}
+.gb i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--c),var(--c2));transition:width .7s}
+.gb span{position:relative;font:800 .78rem/26px Nunito;padding:0 8px;color:#26214a}
+/* gráficos */
+.charts{display:grid;grid-template-columns:1.6fr 1fr;gap:22px}
+.charts h3{font-size:1.1rem;margin-bottom:10px}
+.cols{display:flex;gap:12px;align-items:flex-end;height:270px;border-bottom:3px solid var(--line)}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bars{width:100%;max-width:64px;height:180px;display:flex;align-items:flex-end}
+.ghost{width:100%;border-radius:12px 12px 4px 4px;background:color-mix(in srgb,var(--c) 18%,white);border:2px dashed var(--c);display:flex;align-items:flex-end;overflow:hidden;min-height:10px}
+.ghost i{display:block;width:100%;border-radius:10px 10px 0 0}
+.anim .ghost{animation:grow 1s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes grow{from{transform:scaleY(0);transform-origin:bottom}}
+.cn{font:800 .7rem Nunito;text-align:center;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.col small{font-weight:800;font-size:.72rem;color:var(--mut)}
+.dwrap{text-align:center}
+.donut{position:relative;width:190px;height:190px;border-radius:50%;margin:6px auto 12px;background:#f1e9f7;transition:.6s}
+.donut b{position:absolute;inset:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 1.9rem 'Baloo 2'}
+.dleg{list-style:none;margin:0;padding:0;text-align:left;font-size:.82rem;font-weight:700}
+.dleg li{display:flex;gap:8px;align-items:center;padding:2px 0}
+.dleg i{width:12px;height:12px;border-radius:4px;flex:0 0 12px}
+.dleg b{margin-left:auto}
+.sv{color:var(--mut);font-weight:700;font-size:.8rem;margin:12px 0 0}
+.help summary{font:800 1.2rem 'Baloo 2';cursor:pointer}.help li{margin:6px 0;line-height:1.45}.help p{margin:8px 0}
+td.empty::before{display:none}
+@media(max-width:980px){
+ colgroup,thead{display:none}
+ table,tbody,tr,td{display:block;width:100%}
+ tr{border-bottom:1px solid var(--line);padding:6px 0}
+ tr.m{background:color-mix(in srgb,var(--c) 14%,white);border-left:8px solid var(--c);border-radius:14px 14px 0 0;margin-top:10px}
+ tr.m td{background:none;border:0}tr.m td:first-child{border-left:0}
+ td{display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;padding:5px 12px!important}
+ td::before{content:attr(data-l);font-weight:800;color:var(--mut);font-size:.74rem;flex:0 0 34%}
+ td[data-l=""]::before,td.hd{display:none}
+ td input[type=text],.sl{flex:1}
+}
+@media(max-width:760px){.charts{grid-template-columns:1fr}.gr{grid-template-columns:1fr}.gr:first-child>div:first-child{display:none}.hero svg{height:200px}}
+@media(max-width:760px){.f,.f.s3,.f.s6{grid-column:span 12}.lane{grid-template-columns:1fr 50px}.lane .seg{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Personalización del perfil */
+.profile-row{display:flex;align-items:center;gap:18px;min-width:0;flex:1}
+.avatar-wrap{position:relative;flex:0 0 112px}
+.avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 5px 18px #8b5cf633;background:linear-gradient(135deg,#ffe3f3,#d9f6ff);display:grid;place-items:center;color:var(--violet);font-size:2.5rem}
+.avatar-upload{display:block;margin-top:7px;text-align:center;font-size:.72rem;font-weight:800;color:var(--violet);cursor:pointer}
+.avatar-upload input{display:none}
+.profile-fields{min-width:0;flex:1}
+.person-name{font:800 1rem Nunito;border:2px solid var(--line);border-radius:12px;padding:8px 11px;width:min(100%,340px);margin-top:10px;color:var(--ink);background:#fcfaff}
+.pname{font-size:clamp(2.7rem,7vw,4.5rem);font-weight:800;letter-spacing:-.035em;line-height:1.02;max-width:760px}
+.quote-edit{font:800 1.1rem 'Baloo 2';border:0;background:transparent;color:var(--ink);width:100%;min-width:0;outline-offset:4px}
+.quote-edit:focus{outline:2px solid var(--violet);border-radius:6px}
+.form-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;margin-bottom:0;padding:18px 24px;border-radius:18px;background:linear-gradient(115deg,#8b5cf6,#ff4fa3,#ff9b3d);color:#fff;font-size:1.35rem;box-shadow:0 9px 24px #8b5cf644;border:2px solid #fff}.form-toggle:hover{filter:brightness(1.06);transform:translateY(-2px)}
+.form-toggle span{font-size:1.4rem}
+.form-inner{padding-top:16px}
+.month-cards,.goal-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.flip-card{perspective:1000px;min-height:230px}
+.flip-inner{position:relative;width:100%;height:100%;min-height:230px;transition:transform .65s;transform-style:preserve-3d;cursor:pointer}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;min-height:230px;border-radius:20px;padding:16px;backface-visibility:hidden;overflow:hidden;box-shadow:0 8px 22px #8b5cf61c;border:1px solid #eee3f8;background:linear-gradient(145deg,#fff,#fff7fc)}
+.flip-front{display:flex;flex-direction:column;justify-content:space-between}
+.flip-back{transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,#f5efff,#fff7fb)}
+.month-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.month-head h3{font-size:1.45rem}
+.month-photo{height:90px;width:100%;object-fit:cover;border-radius:13px;margin:8px 0}
+.photo-empty{height:90px;border-radius:13px;background:linear-gradient(135deg,#ffe3f3,#d9f6ff);display:grid;place-items:center;font-size:2rem;margin:8px 0}
+.flip-hint{font-size:.72rem;color:var(--mut);font-weight:800;text-align:center}
+.month-upload{font-size:.75rem;color:var(--violet);font-weight:800;cursor:pointer}
+.month-upload input{display:none}.month-card{border:2px solid var(--line);border-radius:18px;padding:16px;background:linear-gradient(145deg,#fff,#f8f4ff);min-height:150px;display:flex;flex-direction:column;justify-content:space-between}.month-card h3{font-size:1.35rem}.month-card .month-progress{font:800 1.6rem 'Baloo 2';color:var(--violet)}
+.month-card{min-height:190px;gap:9px}
+.month-chart-row{display:flex;align-items:center;gap:12px}
+.month-donut{width:82px;height:82px;flex:0 0 82px;border-radius:50%;position:relative;display:grid;place-items:center;background:conic-gradient(#eee8f6 0deg 360deg)}
+.month-donut::after{content:"";position:absolute;inset:15px;border-radius:50%;background:#fff}
+.month-donut b{position:relative;z-index:1;font:800 1rem 'Baloo 2';color:var(--ink)}
+.month-legend{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.month-legend-item{display:flex;align-items:flex-start;gap:6px;font-size:.68rem;font-weight:800;line-height:1.2;color:var(--mut);min-width:0}
+.month-legend-item i{width:8px;height:8px;border-radius:50%;flex:0 0 8px;margin-top:2px}
+.month-legend-item span{overflow-wrap:anywhere}
+
+.progress-track{height:12px;border-radius:20px;background:#eee8f6;overflow:hidden;margin:8px 0}
+.progress-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--pink),var(--orange),var(--green))}
+.goal-card{perspective:1000px;min-height:330px;min-width:0}.goal-card-inner{position:relative;min-height:330px;height:100%;transform-style:preserve-3d;transition:transform .65s;cursor:pointer}.goal-card.flipped .goal-card-inner{transform:rotateY(180deg)}.goal-face{position:absolute;inset:0;min-height:330px;padding:16px;border-radius:20px;background:#fff;border:2px solid var(--line);box-shadow:0 8px 22px #8b5cf61a;backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}.goal-back{transform:rotateY(180deg);background:linear-gradient(145deg,#f5efff,#fff7fb)}.goal-photo{width:100%;height:145px;object-fit:contain;object-position:center;background:#f7f4fb;border-radius:14px;margin:8px 0;padding:4px;box-sizing:border-box}.goal-photo-empty{height:145px;border-radius:14px;background:linear-gradient(135deg,#ffe3f3,#d9f6ff);display:grid;place-items:center;font-size:2.4rem;margin:8px 0}.goal-upload{font-size:.78rem;color:var(--violet);font-weight:800;cursor:pointer}.goal-upload input{display:none}
+.goal-card h3{font-size:1.05rem;line-height:1.25;margin-bottom:8px;overflow-wrap:anywhere}
+.goal-card .goal-meta{font-size:.78rem;color:var(--mut);font-weight:800}
+.goal-card .progress-track{height:14px}
+.goal-card .pct{font:800 1.8rem 'Baloo 2';color:var(--violet)}
+.goal-card .mini-action{font-size:.8rem;color:var(--mut);line-height:1.35;margin-top:8px;overflow-wrap:anywhere}
+.value-heading{font:800 clamp(1.25rem,3vw,1.8rem) 'Baloo 2';color:var(--violet);border:0;background:transparent;width:100%;min-width:0}
+.value-heading:focus{outline:2px solid var(--violet);border-radius:8px}
+@media(max-width:600px){.goal-card,.goal-card-inner,.goal-face{min-height:310px}.profile-row{align-items:flex-start;gap:12px}.avatar-wrap{flex-basis:82px}.avatar{width:82px;height:82px}.pname{font-size:clamp(2.1rem,10vw,3.2rem)}.card{padding:16px}.flip-card,.flip-inner,.flip-face{min-height:215px}}
+
+
+/* Ventana mensual de avance por acción */
+.month-modal-backdrop{position:fixed;inset:0;background:#21183dcc;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px}
+.month-modal-backdrop.open{display:flex}
+.month-modal{background:#fff;width:min(720px,100%);max-height:90vh;overflow:auto;border-radius:24px;padding:22px;box-shadow:0 20px 70px #160d2b66}
+.month-modal h2{font-size:1.55rem;color:var(--violet);margin:0 0 5px}
+.month-modal-sub{color:var(--mut);font-size:.88rem;font-weight:700;margin:0 0 16px}
+.month-input-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.month-input-item{background:#fcfaff;border:1px solid var(--line);border-radius:13px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.month-input-item label{font-size:.8rem}
+.month-input-item input{width:100%;min-width:0;border:2px solid var(--line);border-radius:9px;padding:8px;font:800 1rem Nunito;color:var(--ink);background:#fff}
+.month-modal-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:18px}
+.month-modal-actions .secondary{background:#eee8f6;color:var(--ink);box-shadow:none}
+.month-modal-actions button{padding:9px 18px}
+.progress-edit-btn{width:100%;display:flex;align-items:center;gap:8px;background:#f7f1ff;color:var(--violet);border:1px solid #e7dafa;box-shadow:none;padding:7px 9px;font:800 .82rem Nunito;border-radius:10px}
+.progress-edit-btn:hover{background:#eee3ff}
+.progress-edit-btn b{margin-left:auto;color:var(--ink);font:800 1rem 'Baloo 2'}
+@media(max-width:520px){.month-input-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.month-modal{padding:16px}}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(600px,94vw);background:#26214a;color:#fff;padding:12px 16px;border-radius:16px;font-weight:700;box-shadow:0 10px 30px #0005;z-index:60;line-height:1.35;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.toast[hidden]{display:none}
+.toast button{background:linear-gradient(120deg,#ff4fa3,#ff9b3d);color:#fff;border:0;border-radius:12px;padding:8px 14px;font-weight:800;cursor:pointer}
+
+/* Ajustes para celular */
+img,svg{max-width:100%}
+@media(max-width:600px){
+ .wrap{padding:12px 10px 48px}
+ .profile-row{flex-direction:column;align-items:center;text-align:center;flex-basis:100%}
+ .profile-fields{width:100%;min-width:0}
+ .profile-fields input{text-align:center;max-width:100%}
+ .kpis{width:100%;justify-content:center}
+ .kpi{min-width:0;flex:1;padding:8px 6px}
+ .tiles,.goal-cards{grid-template-columns:1fr}
+ input,select,textarea{font-size:16px!important}
+ .pname{font-size:clamp(2rem,10vw,3rem)!important}
+ button{min-height:44px}
+ .tools{display:flex;flex-wrap:wrap;gap:8px}.tools button{flex:1 1 140px}
+}
+
+#lnk,#folderBtn,#rec{display:none!important}
+.tools{align-items:center}
+.tools select,.pct-in{font:inherit;border:2px solid var(--line);border-radius:10px;padding:6px;background:#fff;color:var(--ink)}
+.pct-in{width:68px}
+td input[type=text],td input[type=number]{border:2px solid var(--line)!important;border-radius:10px}
+.mini{font-size:.78rem;padding:5px 10px;margin-top:4px}
+html[data-tema=pastel]{--ink:#4a4458;--mut:#837d91;--line:#e9e4ee;--pink:#e8a0bf;--orange:#f2bc94;--yellow:#f5dfa0;--green:#a8d8c0;--cyan:#a9d3e8;--violet:#9d8cc4}
+html[data-tema=pastel] body{background:#faf7f5}
+html[data-tema=oscuro]{--ink:#f1eefc;--mut:#b8b2d6;--line:#3d3864;color-scheme:dark}
+html[data-tema=oscuro] body{background:#16132b}
+html[data-tema=oscuro] :is(.card,.kpi,.tile,.goal-face,.month-card,.month-modal,.ring b,input:not(.pname),select,.tools button,tr.m,.month-donut b){background:#221e40!important;color:var(--ink)!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="card top">
+  <div class="profile-row">
+    <div class="avatar-wrap">
+      <img class="avatar" id="avatar" alt="Foto de perfil" src="" style="display:none">
+      <div class="avatar" id="avatarFallback">✦</div>
+      <label class="avatar-upload">📷 Subir foto<input id="avatarFile" type="file" accept="image/*"></label>
+    </div>
+    <div class="profile-fields">
+      <input class="pname" id="pname" type="text" value="Metas 2027" aria-label="Título de mis metas">
+      <div><input class="person-name" id="personName" type="text" placeholder="Escribe tu nombre" aria-label="Nombre de la persona"></div>
+      <p class="sub">Mi visión, mis decisiones y mis logros para 2027</p>
+    </div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b id="kM">0</b><small>Metas</small></div>
+    <div class="kpi"><b id="kA">0</b><small>Acciones</small></div>
+    <div class="kpi"><b id="kW">0%</b><small>Peso metas</small></div>
+    <div class="ring" id="ring"><b id="ringTxt">0%</b></div>
+  </div>
+</div>
+
+<section class="hero" aria-label="Motivación">
+ <svg viewBox="0 0 800 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd1ec"/><stop offset=".55" stop-color="#ffe9b8"/><stop offset="1" stop-color="#d6f6ff"/></linearGradient></defs>
+  <rect width="800" height="230" fill="url(#sk)"/>
+  <circle cx="640" cy="72" r="44" fill="#ffd93d"><animate attributeName="r" values="44;50;44" dur="4s" repeatCount="indefinite"/></circle>
+  <g fill="#fff" opacity=".85"><ellipse cx="150" cy="55" rx="46" ry="14"/><ellipse cx="185" cy="47" rx="30" ry="12"/><ellipse cx="470" cy="34" rx="40" ry="12"/></g>
+  <polygon points="0,230 0,170 130,95 250,175 330,130 470,230" fill="#8b5cf6" opacity=".55"/>
+  <polygon points="470,230 640,120 800,200 800,230" fill="#2fd6a0"/>
+  <polygon points="520,230 690,140 800,230" fill="#27c8f0" opacity=".6"/>
+  <polygon points="210,230 390,72 570,230" fill="#ff4fa3"/>
+  <polygon points="390,72 352,112 380,104 398,120 418,100" fill="#fff" opacity=".9"/>
+  <path d="M310 228 Q350 195 338 165 T388 110" stroke="#fff" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
+  <line x1="390" y1="72" x2="390" y2="28" stroke="#26214a" stroke-width="3"/><polygon points="390,28 430,40 390,52" fill="#ff9b3d"/>
+ </svg>
+ <div class="hq"><small>TU AÑO 2027</small><input class="quote-edit" id="quote" value="Cada acción pequeña te acerca a la vida que sueñas." aria-label="Frase motivadora editable"></div>
+</section>
+<div class="tiles">
+ <div class="tile"><em>🚀</em><div>Enfócate en lo importante<small>Pocas metas, bien pesadas.</small></div></div>
+ <div class="tile"><em>☀️</em><div>Cada día cuenta<small>Mueve hoy un 5% más.</small></div></div>
+ <div class="tile"><em>🏆</em><div>Celebra cada logro<small>Lo que celebras, se repite.</small></div></div>
+</div>
+
+<details class="card" id="addDetails">
+ <summary class="form-toggle">＋ AGREGAR META Y ACCIÓN <span>ABRIR</span></summary>
+ <form id="frm" class="form-inner">
+
+  <div class="grid">
+    <div class="f s6"><label for="mn">Meta (objetivo)</label><input id="mn" type="text" list="ml" required placeholder="Ej: Lanzar mi curso online"><datalist id="ml"></datalist></div>
+    <div class="f s6"><label for="mw">Peso de la meta en el proyecto (%)</label><input id="mw" type="number" min="1" max="100" required placeholder="40"><span class="hint">Todas las metas deben sumar 100%</span></div>
+    <div class="f s6"><label for="an">Acción para lograrla</label><input id="an" type="text" required placeholder="Ej: Grabar los módulos"></div>
+    <div class="f s6"><label for="aw">Peso de la acción en esta meta (%)</label><input id="aw" type="number" min="1" max="100" required placeholder="50"><span class="hint">Las acciones de una meta deben sumar 100%</span></div>
+    <div class="f s6"><label for="lg">Logro esperado</label><input id="lg" type="text" required placeholder="Ej: 12 módulos publicados"></div>
+    <div class="f s3"><label for="av">Avance real (%)</label><input id="av" type="number" min="0" max="100" value="0" required></div>
+    <div class="f s3"><label for="rr">Resultado real</label><input id="rr" type="text" placeholder="Opcional"></div>
+    <div class="f s12" style="flex-direction:row;align-items:center"><button type="submit">Agregar al cuadro</button><span class="msg" id="msg" role="status"></span></div>
+  </div>
+ </form>
+</details>
+
+<div class="card" id="valuationCard">
+  <div class="sec"><input class="value-heading" id="valueTitle" value="Cada día que avanzas, estás más cerca de tu mejor versión." aria-label="Frase motivadora editable"></div>
+  <div class="tools"><label>Tema <select id="tema"><option value="">Claro</option><option value="oscuro">Oscuro</option><option value="pastel">Pastel</option></select></label><button id="lnk" type="button" hidden>📎 Vincular archivo .json</button><button id="folderBtn" type="button" hidden>📁 Vincular carpeta del paquete</button><button id="rec" type="button" hidden>🔄 Reconectar carpeta</button><button id="dlx" type="button">⬇ Index con mis datos</button><button id="exp" type="button">⬇ Copia .json</button><button id="imp" type="button">⬆ Cargar copia (.json o .txt)</button><input id="impf" type="file" accept=".txt,.json,text/plain,application/json" hidden><button id="clr" type="button">Borrar todo</button></div>
+  <p class="hint" style="margin:0 0 12px">✏️ Puedes editar directamente los nombres de las metas y acciones en sus campos.</p>
+  <div class="tw"><table>
+    <colgroup><col style="width:22%"><col style="width:9%"><col style="width:10%"><col style="width:16%"><col style="width:16%"><col style="width:14%"><col style="width:9%"><col style="width:4%"></colgroup>
+    <thead><tr><th>Meta / Acción</th><th>Peso</th><th>Aporte al proyecto</th><th>Logro esperado</th><th>Resultado real</th><th>Avance real</th><th>Estado</th><th></th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table></div>
+  <p class="sv" id="sv"></p>
+</div>
+
+<div class="card">
+  <div class="sec"><h2>Avance por meta</h2><span id="gw"></span></div>
+  <p class="hint">Cada tarjeta se voltea. En el frente puedes subir una imagen que represente esa meta.</p>
+  <div class="goal-cards" id="road"></div>
+</div>
+
+<div class="card">
+  <div class="sec"><h2>Tu progreso mes a mes</h2><span class="hint">Cada gráfico muestra el avance de tus metas durante ese mes.</span></div>
+  <div class="month-cards" id="monthCards"></div>
+</div>
+
+<details class="card help">
+  <summary>¿Cómo guardo y llevo mi avance? (sin pagar hosting)</summary>
+  <ul>
+    <li><b>En tu computador:</b> guarda la carpeta (index.html + metas-2027.json) y abre index.html con doble clic. En Chrome o Edge pulsa <b>Vincular carpeta del paquete</b> una sola vez y elige la carpeta principal: los cambios se guardan automáticamente en metas-2027.json y las fotos nuevas en img/. Puedes subir fotos desde cualquier lugar (tu computador, Drive u OneDrive): si aún no vinculaste la carpeta, la foto se guarda dentro de tus datos y pasa sola a img/ cuando la vincules.</li>
+    <li><b>Google Drive u OneDrive:</b> pon la carpeta dentro de la carpeta sincronizada de Drive para escritorio u OneDrive y ábrela desde tu computador. Así tu archivo .json queda respaldado en la nube. La vista previa web de Drive/OneDrive no ejecuta la página.</li>
+    <li><b>GitHub Pages:</b> sube los archivos a un repositorio y activa Pages para abrirla desde cualquier dispositivo. Lo que escribas queda guardado en ese navegador; para sincronizar datos entre dispositivos, usa <b>Copia .json</b> o vincula la carpeta del paquete en un navegador compatible. No subas tus metas personales a un repositorio público.</li>
+    <li><b>Respaldo siempre:</b> "Copia .json" o "Index con mis datos" te dan un archivo con todo tu avance.</li>
+  </ul>
+</details>
+</div>
+
+
+<div class="month-modal-backdrop" id="monthModalBackdrop" role="presentation">
+  <section class="month-modal" role="dialog" aria-modal="true" aria-labelledby="monthModalTitle">
+    <h2 id="monthModalTitle">Avance mensual de la acción</h2>
+    <p class="month-modal-sub" id="monthModalAction"></p>
+    <p class="hint">Escribe el porcentaje de avance de esta actividad en cada mes. Puedes dejar en blanco los meses que todavía no has registrado. El avance general será el último mes que tenga un porcentaje registrado.</p>
+    <div class="month-input-grid" id="monthInputGrid"></div>
+    <div class="month-modal-actions">
+      <button type="button" class="secondary" id="monthModalCancel">Cancelar</button>
+      <button type="button" id="monthModalSave">Guardar avance</button>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<script id="seed" type="application/json">{"name": "Metas 2027", "personName": "", "avatar": "", "monthPhotos": {}, "goalPhotos": {}, "saved": 1, "metas": [{"id": "m1", "name": "Cuidar mi salud", "w": 40, "acts": [{"id": "m1a0", "name": "Hacer ejercicio 3 veces por semana", "w": 50, "goal": "Tener más energía", "p": 0, "real": "", "monthly": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0, "10": 0, "11": 0, "12": 0}}, {"id": "m1a1", "name": "Preparar comidas caseras de lunes a viernes", "w": 30, "goal": "Comer de forma equilibrada", "p": 0, "real": "", "monthly": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0, "10": 0, "11": 0, "12": 0}}, {"id": "m1a2", "name": "Dormir 7 a 8 horas", "w": 20, "goal": "Descansar mejor", "p": 0, "real": "", "monthly": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0, "10": 0, "11": 0, "12": 0}}]}, {"id": "m2", "name": "Mejorar mis finanzas", "w": 35, "acts": [{"id": "m2a0", "name": "Hacer un presupuesto mensual", "w": 40, "goal": "Saber en qué gasto", "p": 0, "real": "", "monthly": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0, "10": 0, "11": 0, "12": 0}}, {"id": "m2a1", "name": "Ahorrar una parte de cada ingreso", "w": 40, "goal": "Crear un fondo de emergencia", "p": 0, "real": "", "monthly": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0, "10": 0, "11": 0, "12": 0}}, {"id": "m2a2", "name": "Buscar una fuente de ingreso extra", "w": 20, "goal": "Primer ingreso adicional", "p": 0, "real": "", "monthly": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0, "10": 0, "11": 0, "12": 0}}]}, {"id": "m3", "name": "Crecer personalmente", "w": 25, "acts": [{"id": "m3a0", "name": "Leer un libro al mes", "w": 50, "goal": "12 libros en el año", "p": 0, "real": "", "monthly": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0, "10": 0, "11": 0, "12": 0}}, {"id": "m3a1", "name": "Completar un curso", "w": 50, "goal": "Aprender una habilidad nueva", "p": 0, "real": "", "monthly": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0, "10": 0, "11": 0, "12": 0}}]}]}</script>
+<script>
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const KEY='plantillaMetas2027v1';
+const PAL=[['#ff4fa3','#ff9b3d'],['#27c8f0','#8b5cf6'],['#2fd6a0','#27c8f0'],['#ff9b3d','#ffd93d'],['#8b5cf6','#ff4fa3'],['#ffd93d','#2fd6a0']];
+let D={name:'Metas 2027',personName:'',avatar:'',valueTitle:'Cada día que avanzas, estás más cerca de tu mejor versión.',monthPhotos:{},goalPhotos:{},metas:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.metas)D=s}catch(e){}
+const $=id=>document.getElementById(id);
+let ft=null,FH=null,FERR=false,imgDir=null,imgDirH=null;const PV={};
+const FSA='showOpenFilePicker' in window&&'showSaveFilePicker' in window;
+const parseText=t=>JSON.parse(String(t).replace(/^<\?php[^\n]*\n/,''));
+const IMG=/^(data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+|img\/[\w.\- ]+)$/;
+const okImg=v=>typeof v==='string'&&IMG.test(v)?v:'';
+function clean(o){if(!o||!Array.isArray(o.metas))throw 0;const id=v=>String(v||uid()).replace(/[^\w-]/g,'');
+  o.name=String(o.name||'Metas 2027');
+  o.personName=String(o.personName||'');o.avatar=okImg(o.avatar);
+  o.valueTitle=String(o.valueTitle||'Cada día que avanzas, estás más cerca de tu mejor versión.');
+  o.monthPhotos=o.monthPhotos&&typeof o.monthPhotos==='object'?o.monthPhotos:{};
+  o.goalPhotos=o.goalPhotos&&typeof o.goalPhotos==='object'?o.goalPhotos:{};
+  [o.monthPhotos,o.goalPhotos].forEach(M=>Object.keys(M).forEach(k=>{const v=okImg(M[k]);if(v)M[k]=v;else delete M[k]}));
+  o.metas.forEach(m=>{m.id=id(m.id);m.name=String(m.name);m.w=cl(+m.w,1,100);m.s=cl(+m.s||1,1,12);m.e=cl(+m.e||12,1,12);m.acts=Array.isArray(m.acts)?m.acts:[];
+    m.acts.forEach(a=>{a.id=id(a.id);a.name=String(a.name);a.goal=String(a.goal||'');a.real=String(a.real||'');a.w=cl(+a.w,1,100);a.p=cl(+a.p,0,100);a.monthly=a.monthly&&typeof a.monthly==='object'?a.monthly:{}})});
+  o.saved=+o.saved||0;return o}
+const save=()=>{D.saved=Date.now();let ok=true;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){ok=false}
+  showSv(ok);clearTimeout(ft);ft=setTimeout(writeFile,400)};
+function showSv(ok=true){const el=$('sv');if(!el)return;const t=D.saved?new Date(D.saved).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'';
+  el.textContent=!ok?'⚠ No se pudo guardar en este navegador. Usa "Copia .json" o "Index con mis datos" para no perderlo.':
+   FERR?'⚠ Falta permiso para escribir en tu archivo: pulsa "Reconectar archivo".':
+   FH?'✔ Guardado en tu archivo y en este navegador ('+t+'). Se actualiza solo en cada cambio.':
+   '✔ Guardado en este navegador'+(t?' ('+t+')':'')+'. Para no perderlo usa "Index con mis datos" o "Copia .json"'+(FSA?' (o "Vincular archivo" para que se guarde solo)':'')+'.'}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+const idb=(m,v,k='fh')=>new Promise((res,rej)=>{const q=indexedDB.open('metas27',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>rej(q.error);
+  q.onsuccess=()=>{const tx=q.result.transaction('k',m==='get'?'readonly':'readwrite'),st=tx.objectStore('k'),r=m==='get'?st.get(k):st.put(v,k);tx.oncomplete=()=>res(r.result);tx.onerror=()=>rej(tx.error)}});
+async function writeFile(){if(!FH)return;try{const w=await FH.createWritable();await w.write(JSON.stringify(D,null,2));await w.close();FERR=false}catch(e){FERR=true;$('rec').hidden=false}showSv()}
+async function loadFrom(h){try{const o=clean(parseText(await(await h.getFile()).text()));if(!D.metas.length||o.saved>=(D.saved||0)){D=o;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}render()}}catch(e){}
+  $('rec').hidden=true;await writeFile()}
+async function loadSibling(){try{const r=await fetch('metas-2027.json',{cache:'no-store'});if(!r.ok)return;const o=clean(parseText(await r.text()));if(!D.metas.length||o.saved>(+D.saved||0)){D=o;render()}}catch(e){}}
+async function initFile(){
+  await loadSibling();
+  if(!FSA){showSv();return}
+  $('lnk').hidden=false;
+  if('showDirectoryPicker' in window)$('folderBtn').hidden=false;
+  try{FH=await idb('get')}catch(e){}
+  try{imgDirH=await idb('get',null,'imgdir');if(imgDirH){if(await imgDirH.queryPermission({mode:'readwrite'})==='granted'){imgDir=imgDirH;await preloadImgs()}else $('rec').hidden=false}}catch(e){imgDir=null}
+  if(FH){try{if(await FH.queryPermission({mode:'readwrite'})==='granted')await loadFrom(FH);else $('rec').hidden=false}catch(e){FH=null}}
+  showSv()}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+const cl=(v,a,b)=>Math.min(b,Math.max(a,isNaN(v)?a:v));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const mP=m=>{const w=sum(m.acts,a=>a.w);return w?sum(m.acts,a=>a.w*a.p)/w:0};
+const pP=()=>{const w=sum(D.metas,m=>m.w);return w?sum(D.metas,m=>m.w*mP(m))/w:0};
+const R=n=>Math.round(n);
+const st=p=>p>=100?['Logrado','s2']:p>0?['En curso','s1']:['Sin iniciar','s0'];
+const col=i=>PAL[i%PAL.length];
+const shortGoalName=name=>{const words=String(name||'').trim().split(/\s+/).filter(Boolean);return words.slice(0,5).join(' ')+(words.length>5?'…':'')};
+const seg=(items,big)=>`<div class="seg${big?' big':''}">${items.map(x=>`<div style="flex:${Math.max(x.w,1)} 1 0;--c:${x.c[0]};--c2:${x.c[1]}" title="${esc(x.t)}: ${R(x.p)}%"><i style="width:${x.p}%"></i><span>${esc(x.t)} · ${R(x.p)}%</span></div>`).join('')}</div>`;
+
+function syncMonthlyProgress(){
+  let changed=false;
+  D.metas.forEach(m=>m.acts.forEach(a=>{
+    const months=a.monthly&&typeof a.monthly==='object'?a.monthly:{};
+    const recorded=Object.keys(months).map(Number).filter(n=>n>=1&&n<=12&&months[String(n)]!==''&&months[String(n)]!==null&&Number.isFinite(Number(months[String(n)]))&&Number(months[String(n)])>0).sort((x,y)=>x-y);
+    if(recorded.length){
+      const latest=cl(Number(months[String(recorded[recorded.length-1])]),0,100);
+      if(Number(a.p)!==latest){a.p=latest;changed=true;}
+    }
+  }));
+  if(changed)save();
+}
+function render(){
+  syncMonthlyProgress();
+  $('pname').value=D.name;
+  $('personName').value=D.personName||'';
+  $('valueTitle').value=D.valueTitle||'Cada día que avanzas, estás más cerca de tu mejor versión.';
+  if(D.quote)$('quote').value=D.quote;
+  if(D.avatar){$('avatar').src=imgSrc(D.avatar);$('avatar').style.display='block';$('avatarFallback').style.display='none'}
+  else{$('avatar').style.display='none';$('avatarFallback').style.display='grid'}
+  $('ml').innerHTML=D.metas.map(m=>`<option value="${esc(m.name)}">`).join('');
+  const tw=sum(D.metas,m=>m.w),tot=R(pP());
+  $('kM').textContent=D.metas.length;$('kA').textContent=sum(D.metas,m=>m.acts.length);
+  $('kW').textContent=tw+'%';$('ring').style.setProperty('--p',tot);$('ringTxt').textContent=tot+'%';
+  $('gw').innerHTML=D.metas.length?`<span class="pill ${tw===100?'okc':'w'}">Metas suman ${tw}% / 100%</span>`:'';
+  extras();
+  if(!D.metas.length){
+    $('road').innerHTML='<div class="empty">Agrega tu primera meta para ver aquí su avance.</div>';
+    $('monthCards').innerHTML=Array.from({length:12},(_,i)=>`<article class="month-card"><h3>${MES[i]}</h3><div class="month-chart-row"><div class="month-donut"><b>0%</b></div><div class="month-legend"><div class="month-legend-item"><span>Sin metas registradas</span></div></div></div></article>`).join('');
+    $('tb').innerHTML='<tr><td colspan="8" class="empty">Todavía no hay metas.</td></tr>';return;
+  }
+  $('road').innerHTML=D.metas.map((m,i)=>{
+    const p=R(mP(m)),aw=sum(m.acts,a=>a.w),c=col(i),photo=imgSrc(D.goalPhotos[m.id]||'');
+    return `<article class="goal-card" data-goal-card="${m.id}" tabindex="0" role="button" aria-label="Voltear tarjeta de ${esc(m.name)}">
+      <div class="goal-card-inner">
+       <div class="goal-face" style="border-color:${c[0]}">
+        <div><h3 title="${esc(m.name)}">${esc(shortGoalName(m.name))}</h3><div class="goal-meta">Peso de la meta: ${m.w}% · Acciones: ${aw}%</div>
+        ${photo?`<img class="goal-photo" src="${photo}" onerror="this.outerHTML='<div class=&quot;goal-photo-empty&quot;>🎯</div>'" alt="Imagen relacionada con ${esc(m.name)}">`:'<div class="goal-photo-empty">🎯</div>'}</div>
+        <label class="goal-upload" onclick="event.stopPropagation()">📷 Subir imagen para esta meta<input type="file" accept="image/*" data-goal-upload="${m.id}"></label>
+        <div class="flip-hint">Toca para ver el avance ↻</div>
+       </div>
+       <div class="goal-face goal-back" style="border-color:${c[0]}">
+        <div><h3 title="${esc(m.name)}">${esc(shortGoalName(m.name))}</h3><div class="pct">${p}%</div><div class="progress-track"><div class="progress-fill" style="width:${p}%"></div></div><div class="goal-meta">${st(p)[0]}</div><p class="mini-action">${m.acts.length} acción(es) registradas</p>${m.acts.map(a=>`<p class="mini-action">${esc(a.name)} · ${R(a.p)}%</p>`).join('')}</div>
+        <div class="flip-hint">Toca para volver ↻</div>
+       </div>
+      </div>
+    </article>`;
+  }).join('');
+  $('monthCards').innerHTML=Array.from({length:12},(_,i)=>{
+    const month=i+1;
+    const items=D.metas.map((m,mi)=>{
+      const aw=sum(m.acts,a=>a.w);
+      const mp=aw?sum(m.acts,a=>a.w*cl(+(a.monthly&&a.monthly[String(month)]!==undefined?a.monthly[String(month)]:0),0,100))/aw:0;
+      return {m,mi,p:mp,weight:m.w,contribution:m.w*mp/100,c:col(mi)};
+    });
+    const total=items.reduce((t,x)=>t+x.contribution,0);
+    let cursor=0;
+    const arcs=items.map(x=>{const begin=cursor;cursor+=x.contribution;return `${x.c[0]} ${begin*3.6}deg ${cursor*3.6}deg`});
+    if(cursor<100)arcs.push(`#eee8f6 ${cursor*3.6}deg 360deg`);
+    const legend=items.map(x=>`<div class="month-legend-item" title="${esc(x.m.name)} · ${R(x.p)}%"><i style="background:${x.c[0]}"></i><span>${esc(shortGoalName(x.m.name))} · ${R(x.p)}%</span></div>`).join('');
+    return `<article class="month-card"><div class="month-head"><h3>${MES[i]}</h3><span class="pill ${total>0?'s1':'s0'}">${R(total)}% total</span></div><div class="month-chart-row"><div class="month-donut" style="background:conic-gradient(${arcs.join(',')})"><b>${R(total)}%</b></div><div class="month-legend">${legend}</div></div></article>`;
+  }).join('');
+  $('tb').innerHTML=D.metas.map((m,i)=>{
+    const c=col(i),p=mP(m),aw=sum(m.acts,a=>a.w),s=st(p);
+    const head=`<tr class="m" style="--c:${c[0]}"><td data-l="Meta"><input type="text" value="${esc(m.name)}" data-k="mn|${m.id}" aria-label="Editar nombre de la meta"><span class="pill ${aw===100?'okc':'w'}">acciones ${aw}%</span> <button type="button" class="mini" data-add="${m.id}">＋ Acción</button></td><td data-l="Peso"><input type="number" min="1" max="100" value="${m.w}" data-k="mw|${m.id}" aria-label="Peso de ${esc(m.name)}">%</td><td data-l="Aporte">${(m.w*p/100).toFixed(1)} / ${m.w}</td><td data-l="" class="hd" colspan="2">Avance de la meta</td><td data-l="Avance"><div class="sl"><div class="seg" style="height:16px;flex:1"><div style="flex:1;--c:${c[0]};--c2:${c[1]}"><i style="width:${p}%"></i></div></div><input type="number" class="pct-in" min="0" max="100" value="${R(p)}" data-pm="${m.id}" aria-label="Avance de ${esc(m.name)}">%</div></td><td data-l="Estado"><span class="pill ${s[1]}">${s[0]}</span></td><td data-l=""><button class="x" data-del="m|${m.id}" aria-label="Eliminar meta">✕</button></td></tr>`;
+    const rows=m.acts.map(a=>{const s2=st(a.p);return `<tr class="a"><td data-l="Acción"><input type="text" value="${esc(a.name)}" data-k="an|${m.id}|${a.id}" aria-label="Editar nombre de la acción"></td><td data-l="Peso"><input type="number" min="1" max="100" value="${a.w}" data-k="aw|${m.id}|${a.id}" aria-label="Peso de ${esc(a.name)}">%</td><td data-l="Aporte">${(m.w*a.w/100*a.p/100).toFixed(1)} / ${(m.w*a.w/100).toFixed(1)}</td><td data-l="Logro esperado"><input type="text" value="${esc(a.goal)}" data-goal="${m.id}|${a.id}" aria-label="Editar logro esperado"></td><td data-l="Resultado real"><input type="text" value="${esc(a.real)}" placeholder="Escribe el resultado" data-k="ar|${m.id}|${a.id}" aria-label="Resultado real de ${esc(a.name)}"></td><td data-l="Avance"><button type="button" class="progress-edit-btn" data-month-edit="${m.id}|${a.id}" aria-label="Editar avance mensual de ${esc(a.name)}">📅 Editar meses Meses</button> <input type="number" class="pct-in" min="0" max="100" value="${R(a.p)}" data-pa="${m.id}|${a.id}" aria-label="Avance de ${esc(a.name)}">%</td><td data-l="Estado"><span class="pill ${s2[1]}">${s2[0]}</span></td><td data-l=""><button class="x" data-del="a|${m.id}|${a.id}" aria-label="Eliminar acción">✕</button></td></tr>`}).join('');
+    return head+rows;
+  }).join('');
+}
+
+function setField(k,v){
+  const [t,mid,aid]=k.split('|');const m=D.metas.find(x=>x.id===mid);if(!m)return;
+  if(t==='mn')m.name=String(v).trim()||m.name;
+  else if(t==='mw')m.w=cl(+v,1,100);
+  else if(t==='ms'){m.s=cl(+v,1,12);if((m.e||12)<m.s)m.e=m.s}
+  else if(t==='me'){m.e=cl(+v,1,12);if((m.s||1)>m.e)m.s=m.e}
+  else{const a=m.acts.find(x=>x.id===aid);if(!a)return;
+    if(t==='an')a.name=String(v).trim()||a.name;
+    else if(t==='aw')a.w=cl(+v,1,100);else if(t==='ap')a.p=cl(+v,0,100);else if(t==='ar')a.real=v}
+  save();
+}
+const keep=k=>{render();const n=document.querySelector(`[data-k="${k}"]`);if(n)n.focus()};
+
+$('tb').addEventListener('change',e=>{const k=e.target.dataset.k;if(k&&!k.startsWith('ap')){setField(k,e.target.value);keep(k)}});
+$('tb').addEventListener('click',e=>{
+  const b=e.target.closest('[data-del]');if(!b)return;
+  const [t,mid,aid]=b.dataset.del.split('|');
+  if(t==='m'){if(!confirm('¿Eliminar esta meta con todas sus acciones?'))return;D.metas=D.metas.filter(m=>m.id!==mid)}
+  else{const m=D.metas.find(x=>x.id===mid);m.acts=m.acts.filter(a=>a.id!==aid);if(!m.acts.length)D.metas=D.metas.filter(x=>x.id!==mid)}
+  save();render();
+});
+$('pname').addEventListener('change',e=>{D.name=e.target.value.trim()||'Metas 2027';document.title=D.name+' · Cuadro de valoración';save();render()});
+
+$('frm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const mn=$('mn').value.trim();
+  let m=D.metas.find(x=>x.name.toLowerCase()===mn.toLowerCase());
+  if(!m){m={id:uid(),name:mn,w:cl(+$('mw').value,1,100),acts:[]};D.metas.push(m)}else m.w=cl(+$('mw').value,1,100);
+  m.acts.push({id:uid(),name:$('an').value.trim(),w:cl(+$('aw').value,1,100),goal:$('lg').value.trim(),p:cl(+$('av').value,0,100),real:$('rr').value.trim()});
+  save();render();
+  const a=sum(D.metas,x=>x.w),b=sum(m.acts,x=>x.w);
+  $('msg').textContent=(a!==100?`Metas suman ${a}%. `:'')+(b!==100?`Acciones de esta meta suman ${b}%.`:'')||'¡Agregado!';
+  ['an','aw','lg','rr'].forEach(i=>$(i).value='');$('av').value=0;$('an').focus();
+});
+$('clr').onclick=()=>{if(D.metas.length&&confirm('¿Borrar todas las metas?')){D.metas=[];save();render()}};
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));a.download='metas-2027.json';a.click()};
+
+(function(){try{const sd=JSON.parse($('seed').textContent);if(sd&&Array.isArray(sd.metas)){const S=clean(sd);if((!Array.isArray(D.metas)||D.metas.length===0)&&S.metas.length>0)D=S;else if(S.saved>(+D.saved||0))D=S}}catch(e){}})();
+const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const opts=v=>MES.map((n,i)=>`<option value="${i+1}"${i+1===v?' selected':''}>${n}</option>`).join('');
+let first=true;
+function extras(){
+  showSv();
+  // El roadmap mensual y las tarjetas de avance se construyen en render().
+}
+
+
+$('personName').addEventListener('input',e=>{D.personName=e.target.value;save()});
+$('valueTitle').addEventListener('change',e=>{D.valueTitle=e.target.value.trim();save()});
+async function migrateImagesToFolder(){
+  // Convierte imágenes antiguas incrustadas en archivos reales dentro de img/.
+  const entries=[];
+  if(typeof D.avatar==='string'&&D.avatar.startsWith('data:image/'))entries.push(['avatar','avatar',D.avatar]);
+  for(const [id,value] of Object.entries(D.monthPhotos||{}))if(typeof value==='string'&&value.startsWith('data:image/'))entries.push(['month',id,value]);
+  for(const [id,value] of Object.entries(D.goalPhotos||{}))if(typeof value==='string'&&value.startsWith('data:image/'))entries.push(['goal',id,value]);
+  for(const [kind,id,dataUrl] of entries){
+    const blob=await (await fetch(dataUrl)).blob();
+    const ext=(blob.type.split('/')[1]||'png').replace('jpeg','jpg').replace(/[^a-z0-9]/gi,'')||'png';
+    const filename=`${kind}-${String(id).replace(/[^a-z0-9_-]/gi,'')}-${Date.now()}-${uid()}.${ext}`;
+    const handle=await imgDir.getFileHandle(filename,{create:true});
+    const writable=await handle.createWritable();await writable.write(blob);await writable.close();
+    const path='img/'+filename;
+    if(kind==='avatar')D.avatar=path;
+    else if(kind==='month')D.monthPhotos[id]=path;
+    else D.goalPhotos[id]=path;
+  }
+}
+async function linkPackageFolder(){
+  if(!('showDirectoryPicker' in window)){
+    alert('Para guardar fotos directamente en img/ utiliza Chrome o Edge en tu computador.');
+    return false;
+  }
+  try{
+    const root=await window.showDirectoryPicker({mode:'readwrite'});
+    // En algunos navegadores hay que solicitar el permiso explícitamente.
+    let permission=await root.queryPermission({mode:'readwrite'});
+    if(permission!=='granted')permission=await root.requestPermission({mode:'readwrite'});
+    if(permission!=='granted')throw new Error('El navegador no concedió permiso de escritura. Selecciona la carpeta y pulsa Permitir.');
+    const selectedImgDir=await root.getDirectoryHandle('img',{create:true});
+    const jsonHandle=await root.getFileHandle('metas-2027.json',{create:true});
+    const existing=await jsonHandle.getFile();
+    if(existing.size>0){
+      try{
+        const saved=clean(parseText(await existing.text()));
+        if(!D.metas.length||confirm('La carpeta ya contiene metas-2027.json. ¿Quieres cargar esos datos guardados?'))D=saved;
+      }catch(e){alert('El archivo metas-2027.json existente no se pudo leer. Se conservarán los datos que aparecen en pantalla.');}
+    }
+    FH=jsonHandle;imgDir=selectedImgDir;imgDirH=selectedImgDir;
+    await idb('put',FH,'fh');await idb('put',imgDir,'imgdir');FERR=false;
+    await migrateImagesToFolder();await preloadImgs();
+    await writeFile();render();showSv();
+    return true;
+  }catch(e){
+    if(e&&e.name!=='AbortError')alert('No se pudo vincular la carpeta: '+(e.message||e.name||'error desconocido')+'\n\nSi elegiste Escritorio, Documentos o Descargas directamente, Chrome no lo permite. Crea una subcarpeta (por ejemplo "Metas2027"), mueve ahí index.html y elige esa subcarpeta.');
+    return false;
+  }
+}
+function imgSrc(p){return PV[p]||p}
+function toast(msg,act){const t=$('toast');t.textContent='';const sp=document.createElement('span');sp.textContent=msg;t.appendChild(sp);
+  if(act){const b=document.createElement('button');b.type='button';b.textContent=act.label;b.onclick=()=>{t.hidden=true;act.fn()};t.appendChild(b)}
+  t.hidden=false;clearTimeout(t._t);t._t=setTimeout(()=>{t.hidden=true},act?25000:9000)}
+async function preloadImgs(){if(!imgDir)return;
+  const ps=[D.avatar,...Object.values(D.goalPhotos||{}),...Object.values(D.monthPhotos||{})].filter(p=>/^img\/[\w.\- ]+$/.test(p||''));
+  for(const p of ps){if(PV[p])continue;try{PV[p]=URL.createObjectURL(await(await imgDir.getFileHandle(p.slice(4))).getFile())}catch(e){}}
+  render()}
+function shrinkImage(file,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('formato'))};
+  im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.85))};
+  im.src=u})}
+async function imageValue(file,filename){
+  // 1) Si la carpeta está vinculada y con permiso: archivo real dentro de img/
+  let why='nodir';
+  if(imgDir){
+    try{
+      let p=await imgDir.queryPermission({mode:'readwrite'});
+      if(p!=='granted'){try{p=await imgDir.requestPermission({mode:'readwrite'})}catch(e){}}
+      if(p==='granted'){
+        await shrinkImage(file,64); // comprueba que la imagen se pueda leer
+        const h=await imgDir.getFileHandle(filename,{create:true});
+        const w=await h.createWritable();await w.write(file);await w.close();
+        PV['img/'+filename]=URL.createObjectURL(file);
+        return 'img/'+filename;
+      }
+      why='perm';
+    }catch(e){if(e&&e.message==='formato')throw e;why='perm'}
+  }
+  // 2) Sin carpeta vinculada (o sin permiso): la foto NO se pierde. Se guarda reducida dentro de tus datos
+  //    y pasa sola a img/ cuando vincules la carpeta. Nunca se abre el selector de carpeta desde aquí.
+  const data=await shrinkImage(file,1000);
+  if(!('showDirectoryPicker' in window))toast('Este navegador no puede escribir en carpetas (usa Chrome o Edge en computador). La foto quedó guardada dentro de tus datos y no se pierde.');
+  else if(why==='perm')toast('La foto quedó guardada dentro de tus datos. Para guardarla en img/ reconecta la carpeta y acepta el permiso.',{label:'🔄 Reconectar ahora',fn:()=>$('rec').click()});
+  else toast('La foto quedó guardada dentro de tus datos. Para guardarla en la carpeta img/ vincula la carpeta del paquete (una sola vez).',{label:'📁 Vincular carpeta ahora',fn:async()=>{if(await linkPackageFolder())toast('✔ Carpeta vinculada. Tus fotos se guardan en img/.')}});
+  return data;
+}
+$('folderBtn').addEventListener('click',async()=>{
+  if(await linkPackageFolder())alert('Carpeta vinculada. Desde ahora, al seleccionar una foto se guardará automáticamente en img/ y su ruta quedará registrada en metas-2027.json.');
+});
+const safeExt=f=>{const t=((f.type||'').split('/')[1]||(f.name.split('.').pop()||'')).toLowerCase().replace('jpeg','jpg').replace(/[^a-z0-9]/g,'').slice(0,5);return['jpg','png','webp','gif','bmp','avif'].includes(t)?t:'jpg'};
+const photoErr=err=>toast(err&&err.message==='formato'?'No se pudo leer esa imagen. Usa un archivo JPG, PNG o WEBP.':'No se pudo guardar la foto. Inténtalo de nuevo.');
+$('avatarFile').addEventListener('change',async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{D.avatar=await imageValue(f,'avatar-'+Date.now()+'-'+uid()+'.'+safeExt(f));save();render()}catch(err){photoErr(err)}
+});
+$('avatar').onerror=()=>{$('avatar').style.display='none';$('avatarFallback').style.display='grid'};
+$('road').addEventListener('click',e=>{
+ if(e.target.closest('label'))return;
+ const card=e.target.closest('.goal-card');if(card)card.classList.toggle('flipped');
+});
+$('road').addEventListener('keydown',e=>{
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('.goal-card')){e.preventDefault();e.target.classList.toggle('flipped')}
+});
+$('road').addEventListener('change',async e=>{
+ const mid=e.target.dataset.goalUpload;if(!mid)return;
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{D.goalPhotos[mid]=await imageValue(f,'meta-'+String(mid).replace(/[^\w-]/g,'')+'-'+Date.now()+'-'+uid()+'.'+safeExt(f));save();render()}catch(err){photoErr(err)}
+});
+$('quote').addEventListener('change',e=>{D.quote=e.target.value.trim();save()});
+
+
+// Editor mensual del avance de cada acción
+let monthlyTarget=null;
+const MONTH_NAMES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+function openMonthlyEditor(mid,aid){
+  const m=D.metas.find(x=>x.id===mid);if(!m)return;
+  const a=m.acts.find(x=>x.id===aid);if(!a)return;
+  monthlyTarget={mid,aid};
+  $('monthModalAction').textContent=a.name;
+  const values=a.monthly||{};
+  $('monthInputGrid').innerHTML=MONTH_NAMES.map((name,i)=>{
+    const v=values[String(i+1)];
+    return `<div class="month-input-item"><label for="monthPct${i+1}">${name}</label><input id="monthPct${i+1}" type="number" min="0" max="100" step="1" placeholder="Sin registrar" value="${v===undefined||v===null?'':esc(v)}" data-month-number="${i+1}"></div>`;
+  }).join('');
+  $('monthModalBackdrop').classList.add('open');
+  $('monthModalBackdrop').setAttribute('aria-hidden','false');
+  $('monthModalSave').focus();
+}
+function closeMonthlyEditor(){
+  $('monthModalBackdrop').classList.remove('open');
+  $('monthModalBackdrop').setAttribute('aria-hidden','true');
+  monthlyTarget=null;
+}
+$('tb').addEventListener('click',e=>{
+  const b=e.target.closest('[data-month-edit]');if(!b)return;
+  const [mid,aid]=b.dataset.monthEdit.split('|');openMonthlyEditor(mid,aid);
+});
+$('monthModalCancel').addEventListener('click',closeMonthlyEditor);
+$('monthModalBackdrop').addEventListener('click',e=>{
+  if(e.target===$('monthModalBackdrop'))closeMonthlyEditor();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('monthModalBackdrop').classList.contains('open'))closeMonthlyEditor();
+});
+$('monthModalSave').addEventListener('click',()=>{
+  if(!monthlyTarget)return;
+  const m=D.metas.find(x=>x.id===monthlyTarget.mid);if(!m)return;
+  const a=m.acts.find(x=>x.id===monthlyTarget.aid);if(!a)return;
+  const monthly={};
+  $('monthInputGrid').querySelectorAll('[data-month-number]').forEach(input=>{
+    const raw=input.value.trim();
+    if(raw!=='')monthly[input.dataset.monthNumber]=cl(+raw,0,100);
+  });
+  a.monthly=monthly;
+  const entered=Object.keys(monthly).map(Number).filter(n=>Number(monthly[String(n)])>0).sort((x,y)=>x-y);
+  a.p=entered.length?cl(Number(monthly[String(entered[entered.length-1])]),0,100):0;
+  save();render();closeMonthlyEditor();
+});
+
+$('imp').onclick=()=>$('impf').click();
+$('impf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{D=clean(parseText(r.result));save();render()}catch(x){alert('El archivo no es una copia válida de Metas 2027.')}};
+  r.readAsText(f);e.target.value=''};
+$('dlx').onclick=()=>{const j=JSON.stringify(D).replace(/</g,'\\u003c');
+  const h=SRC.replace(/(<script id="seed" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+j+b);
+  const x=document.createElement('a');x.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));x.download='index.html';x.click()};
+$('lnk').onclick=async()=>{
+  try{let h;
+    if(confirm('¿Ya tienes un archivo de metas guardado?\n\nAceptar = elegirlo\nCancelar = crear uno nuevo')){
+      [h]=await showOpenFilePicker({types:[{description:'Metas',accept:{'application/json':['.json'],'text/plain':['.txt']}}]});
+      const t=await(await h.getFile()).text();
+      if(t.trim()){const o=clean(parseText(t));if(!D.metas.length||confirm('Se reemplazarán los datos que ves por los del archivo. ¿Continuar?'))D=o}
+    }else h=await showSaveFilePicker({suggestedName:'metas-2027.json',types:[{description:'JSON',accept:{'application/json':['.json']}}]});
+    FH=h;FERR=false;try{await idb('put',h)}catch(e){}
+    await writeFile();render()
+  }catch(e){if(e&&e.name!=='AbortError')alert('No se pudo vincular el archivo.')}};
+$('rec').onclick=async()=>{try{
+  let ok=false;
+  if(FH&&await FH.requestPermission({mode:'readwrite'})==='granted'){FERR=false;ok=true;await loadFrom(FH)}
+  if(imgDirH&&await imgDirH.requestPermission({mode:'readwrite'})==='granted'){imgDir=imgDirH;ok=true;await migrateImagesToFolder();await preloadImgs();save()}
+  if(ok){$('rec').hidden=true;toast('✔ Carpeta reconectada.')}
+}catch(e){}};
+const Q=['Cada acción pequeña te acerca a tu meta.','Lo que mides, mejora. Lo que celebras, se repite.','Hoy es un gran día para avanzar un 5% más.','Tu yo de diciembre de 2027 te lo va a agradecer.','La constancia le gana al talento.','Una meta con peso y con plan deja de ser un sueño.'];
+let qi=0;setInterval(()=>{qi=(qi+1)%Q.length;const q=$('quote');q.style.opacity=0;setTimeout(()=>{q.textContent=Q[qi];q.style.opacity=1},350)},6000);
+document.title=D.name+' · Cuadro de valoración';
+render();
+initFile();
+
+const mesBase=a=>{const r=Object.keys(a.monthly||{}).map(Number).filter(n=>+a.monthly[n]>0);if(r.length)return Math.max(...r);const h=new Date();return h.getFullYear()===2027?h.getMonth()+1:1};
+function ponerAvance(a,v){v=cl(+v,0,100);if(!a.monthly)a.monthly={};if(v===0)Object.keys(a.monthly).forEach(k=>a.monthly[k]=0);else a.monthly[String(mesBase(a))]=v;a.p=v}
+$('tb').addEventListener('change',e=>{const d=e.target.dataset,ref=d.pm||d.pa||d.goal;if(!ref)return;const [mid,aid]=ref.split('|'),m=D.metas.find(x=>x.id===mid);if(!m)return;
+ if(d.pm)m.acts.forEach(a=>ponerAvance(a,e.target.value));else{const a=m.acts.find(x=>x.id===aid);if(d.pa)ponerAvance(a,e.target.value);else a.goal=e.target.value.trim()}
+ save();render()});
+$('tb').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const m=D.metas.find(x=>x.id===b.dataset.add);
+ m.acts.push({id:uid(),name:'Nueva acción',w:Math.max(0,100-sum(m.acts,a=>a.w)),goal:'',p:0,real:'',monthly:{}});save();render()});
+function tema(t){document.documentElement.dataset.tema=t;$('tema').value=t;try{localStorage.setItem('temaPlantillaMetas',t)}catch(e){}}
+$('tema').onchange=e=>tema(e.target.value);
+try{tema(localStorage.getItem('temaPlantillaMetas')||'')}catch(e){}
+</script>
+</body>
+</html>
